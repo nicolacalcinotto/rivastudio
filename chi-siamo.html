@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Siamo | RIVA.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Outfit:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .page-header {
+            padding: var(--space-xxl) 0 var(--space-xl);
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .team-grid {
+            margin-top: var(--space-xl);
+        }
+
+        .team-member {
+            background: var(--color-white);
+            border: 4px solid var(--color-primary);
+            padding: var(--space-lg);
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .team-member:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 10px 10px 0px var(--color-primary);
+        }
+
+        .member-initial {
+            font-family: var(--font-heading);
+            font-size: 6rem;
+            font-weight: var(--font-weight-black);
+            line-height: 1;
+            margin-bottom: var(--space-sm);
+            border-bottom: 4px solid var(--color-primary);
+            display: inline-block;
+        }
+
+        .member-role {
+            font-weight: var(--font-weight-bold);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-sm);
+            background: var(--color-primary);
+            color: var(--color-white);
+            display: inline-block;
+            padding: 4px 10px;
+        }
+
+        /* Mobile specific fixes */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        #main-nav {
+            display: flex;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            #main-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--color-white);
+                padding: var(--space-md);
+                border-bottom: 4px solid var(--color-primary);
+                flex-direction: column;
+            }
+
+            #main-nav.active {
+                display: flex;
+            }
+
+            #main-nav ul {
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+            }
+
+            #main-nav li {
+                width: 100%;
+            }
+
+            #main-nav a {
+                display: block;
+                padding: var(--space-sm) 0;
+                border-bottom: 2px solid var(--color-primary) !important;
+            }
+
+            #main-nav a.btn {
+                margin-top: var(--space-sm);
+                border: 2px solid var(--color-primary) !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                RIVA
+            </a>
+
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)"
+                    stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <nav id="main-nav" class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="servizi.html">Servizi</a></li>
+                    <li><a href="chi-siamo.html" class="active">Chi siamo</a></li>
+                    <li><a href="contatti.html">Contatti</a></li>
+                    <li><a href="contatti.html" class="btn btn--primary">Inizia Ora</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Story / Intro (Massive Dark Section) -->
+        <section class="page-header">
+            <div class="container">
+                <div class="brutal-grid">
+                    <div class="col-span-12">
+                        <h1 style="color: var(--color-white); font-size: clamp(3.5rem, 8vw, 8rem); margin-bottom: 0;">IL
+                            MOTORE.</h1>
+                        <div class="riva-line"
+                            style="background: var(--color-white); height: 2px; margin: var(--space-md) 0;"></div>
+                    </div>
+                    <div class="col-span-6">
+                        <p
+                            style="font-size: 1.5rem; color: #ccc; font-weight: var(--font-weight-medium); line-height: 1.4;">
+                            Riva nasce dentro l'H-Farm Campus. Vediamo startup iper-tecnologiche nascere ogni giorno. Ma
+                            là fuori c'è l'economia reale fatta di botteghe e uffici che sta perdendo il treno digitale.
+                        </p>
+                    </div>
+                    <div class="col-span-6">
+                        <p
+                            style="font-size: 1.5rem; color: #ccc; font-weight: var(--font-weight-medium); line-height: 1.4;">
+                            Siamo il ponte. O meglio, la Riva. Applichiamo la competenza da hub tecnologico ai problemi
+                            terra terra delle PMI locali. Nessun gergo. Solo esecuzione impeccabile.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Team -->
+        <section class="section">
+            <div class="container">
+                <div>
+                    <h2>I Fondatori.</h2>
+                </div>
+
+                <div class="grid grid-3 team-grid">
+                    <!-- Nicola -->
+                    <div class="team-member">
+                        <div class="member-initial">N</div>
+                        <h3 style="font-size: 2.5rem; margin-bottom: 5px;">Nicola</h3>
+                        <p class="member-role">Codice & Struttura</p>
+                        <p style="color: var(--color-text);">
+                            Progetta l'infrastruttura. Se il sito è in ritardo nel caricamento di 0.2 secondi, la reputa
+                            un'offesa personale. Bada solo a prestazioni e pulizia.
+                        </p>
+                    </div>
+
+                    <!-- Leonardo -->
+                    <div class="team-member">
+                        <div class="member-initial">L</div>
+                        <h3 style="font-size: 2.5rem; margin-bottom: 5px;">Leonardo</h3>
+                        <p class="member-role">Visual & Copy</p>
+                        <p style="color: var(--color-text);">
+                            Taglia il rumore. Traduce il tuo lavoro fisico in immagini e testi in grado di sopravvivere
+                            nel caos dei feed social.
+                        </p>
+                    </div>
+
+                    <!-- Gabriele -->
+                    <div class="team-member">
+                        <div class="member-initial">G</div>
+                        <h3 style="font-size: 2.5rem; margin-bottom: 5px;">Gabriele</h3>
+                        <p class="member-role">Dati & Ads</p>
+                        <p style="color: var(--color-text);">
+                            L'analitico. Progetta le campagne con un solo KPI in mente: il ritorno sull'investimento
+                            monetario. I *like* non pagano le bollette.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Approach -->
+        <section class="section section--sand" style="border-top: 4px solid var(--color-primary);">
+            <div class="container">
+                <div class="brutal-grid" style="align-items: center;">
+                    <div class="col-span-5">
+                        <h2 style="border: none;">Le Regole.</h2>
+                        <div class="riva-line"></div>
+                    </div>
+                    <div class="col-span-7">
+                        <div class="outlined-box" style="margin-bottom: var(--space-md);">
+                            <h3 style="font-size: 2rem;">01. Contatto Diretto</h3>
+                            <p style="color: var(--color-text);">Nessun intermediario. Lavori con noi tre. Punto.</p>
+                        </div>
+                        <div class="outlined-box" style="margin-bottom: var(--space-md);">
+                            <h3 style="font-size: 2rem;">02. Tolleranza Zero per il Gergo</h3>
+                            <p style="color: var(--color-text);">Non nascondiamo l'incompetenza dietro inglesismi. Ti
+                                spieghiamo i processi nudi e crudi.</p>
+                        </div>
+                        <div class="outlined-box">
+                            <h3 style="font-size: 2rem;">03. Esecuzione Tattica</h3>
+                            <p style="color: var(--color-text);">Tempi rispettati al millimetro. Non siamo l'agenzia
+                                creativa che ritarda due mesi per "trovare l'ispirazione".</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="brutal-grid">
+                <div class="col-span-6">
+                    <a href="index.html" class="logo" style="color: var(--color-white); font-size: 3rem;">
+                        RIVA.
+                    </a>
+                    <p style="margin-top: var(--space-md); color: #ccc; font-size: 1.2rem; text-transform: uppercase;">
+                        L'infrastruttura digitale<br>per l'economia reale.
+                    </p>
+                </div>
+                <div class="col-span-3">
+                    <h3
+                        style="color: var(--color-white); font-size: 1.2rem; margin-bottom: var(--space-sm); border-bottom: 2px solid var(--color-white); padding-bottom: 5px;">
+                        I Servizi</h3>
+                    <ul style="list-style: none; display: grid; gap: 10px;">
+                        <li><a href="servizi.html">Start Riva</a></li>
+                        <li><a href="servizi.html">Riva Social</a></li>
+                        <li><a href="servizi.html">Riva Ads</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-3">
+                    <h3
+                        style="color: var(--color-white); font-size: 1.2rem; margin-bottom: var(--space-sm); border-bottom: 2px solid var(--color-white); padding-bottom: 5px;">
+                        Info</h3>
+                    <ul style="list-style: none; display: grid; gap: 10px;">
+                        <li><a href="chi-siamo.html">Il Team</a></li>
+                        <li><a href="contatti.html">Contatti</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom" style="margin-top: var(--space-xl);">
+                <p>&copy; 2026 RIVA. Niente scuse. Solo codice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

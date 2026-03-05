@@ -1,0 +1,566 @@
+/* ==========================================================================
+   RIVA - Digital Marketing Agency
+   Global CSS & Design System (V2: B&W brutalist/liquid)
+   ========================================================================== */
+
+/* 1. CSS Variables (Design Tokens) */
+:root {
+  /* Colors - Stark B&W */
+  --color-primary: #000000;
+  /* Pure Black */
+  --color-secondary: #000000;
+  /* Same as primary for starkness */
+  --color-sand: #f4f4f4;
+  /* Very light grey for slight contrast */
+  --color-white: #ffffff;
+  /* Pure White */
+  --color-text: #000000;
+  /* Pure Black */
+  --color-text-light: #555555;
+  /* Mid Grey for secondary text */
+  --color-border: #000000;
+  /* Harsh black borders */
+
+  /* Typography */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Font Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+  --space-xxl: 10rem;
+  /* For extra liquid white space */
+
+  /* Layout - ZERO BORDER RADIUS for "squared" look */
+  --container-width: 1400px;
+  /* Wider for liquid feel */
+  --border-radius: 0px;
+  --border-radius-lg: 0px;
+
+  /* The "Riva Line" - Now a thick black geometric separator */
+  --riva-line-height: 4px;
+  --riva-line-gradient: var(--color-primary);
+  /* Solid black */
+}
+
+/* 2. Reset & Typography Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  /* Add subtle gritty texture if desired, keeping it clean for now */
+}
+
+/* Liquid Typography: using clamp for fluid scaling */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  line-height: 1.1;
+  text-transform: uppercase;
+  /* Brutalist vibe */
+  margin-bottom: var(--space-xs);
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  /* Scales massively from mobile to desktop */
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: var(--font-weight-black);
+}
+
+h2 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: var(--font-weight-black);
+  margin-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: var(--space-xs);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: var(--font-weight-bold);
+}
+
+p {
+  margin-bottom: var(--space-sm);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: var(--color-text-light);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: var(--font-weight-bold);
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  border-bottom: 2px solid var(--color-primary);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(100%);
+  /* Force images into B&W aesthetic */
+  border: 2px solid var(--color-primary);
+}
+
+/* 3. Layout Utilities - Clean Brutalism */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.section {
+  padding: var(--space-xxl) 0;
+  border-bottom: 2px solid var(--color-primary);
+  /* Lighter section dividers */
+}
+
+.section--sand {
+  background-color: var(--color-sand);
+}
+
+.section--primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.section--primary h1,
+.section--primary h2,
+.section--primary h3 {
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.section--primary p {
+  color: #cccccc;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Structural Grids */
+.brutal-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-xl);
+}
+
+.col-span-12 {
+  grid-column: span 12;
+}
+
+.col-span-8 {
+  grid-column: span 8;
+}
+
+.col-span-6 {
+  grid-column: span 6;
+}
+
+.col-span-4 {
+  grid-column: span 4;
+}
+
+@media (max-width: 768px) {
+
+  .col-span-8,
+  .col-span-6,
+  .col-span-4 {
+    grid-column: span 12;
+  }
+}
+
+/* 4. The "Riva" Visual Element (Linea Brutale) */
+.riva-line {
+  height: var(--riva-line-height);
+  width: 100%;
+  background: var(--color-primary);
+  margin-bottom: var(--space-md);
+}
+
+/* 5. Buttons & Badges (Stark, Invert on hover) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  border: 2px solid var(--color-primary);
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-white) !important;
+}
+
+.btn--primary:hover {
+  background-color: var(--color-white);
+  color: var(--color-primary) !important;
+  transform: translate(4px, -4px);
+  box-shadow: -4px 4px 0px var(--color-primary);
+}
+
+.btn--secondary {
+  background-color: var(--color-white);
+  color: var(--color-primary) !important;
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white) !important;
+  transform: translate(4px, -4px);
+  box-shadow: -4px 4px 0px var(--color-primary);
+}
+
+.btn--white {
+  background-color: var(--color-white);
+  color: var(--color-primary) !important;
+  border-color: var(--color-white);
+}
+
+.btn--white:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white) !important;
+  border-color: var(--color-white);
+  transform: translate(4px, -4px);
+  box-shadow: -4px 4px 0px var(--color-white);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--color-primary);
+  margin-bottom: var(--space-sm);
+  background-color: var(--color-white);
+}
+
+.badge--primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* 6. Cards (Squared outlines) */
+.card {
+  background-color: var(--color-white);
+  border: 2px solid var(--color-primary);
+  padding: var(--space-md);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.card:hover .card-title {
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.card:hover .card-content {
+  color: #dddddd;
+}
+
+.card:hover .riva-line {
+  background-color: var(--color-white);
+}
+
+.card:hover svg {
+  stroke: var(--color-white);
+}
+
+.card--highlight {
+  background-color: var(--color-sand);
+  border-width: 4px;
+  /* Thicker border for highlight */
+}
+
+.card-title {
+  font-size: 2rem;
+  margin-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-primary);
+  padding-bottom: 10px;
+}
+
+.card-content {
+  flex-grow: 1;
+  margin-top: var(--space-sm);
+}
+
+/* 7. Components: Header/Navbar */
+.site-header {
+  padding: var(--space-sm) 0;
+  position: sticky;
+  top: 0;
+  background-color: var(--color-white);
+  z-index: 100;
+  border-bottom: 4px solid var(--color-primary);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-black);
+  font-size: 2.5rem;
+  letter-spacing: -0.05em;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  border-bottom: none;
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 0.8;
+}
+
+.logo::after {
+  content: '';
+  display: block;
+  width: 50%;
+  /* Line is roughly half the length of the text */
+  height: 4px;
+  background-color: var(--color-primary);
+  margin-top: 8px;
+  /* Spacing between text and line */
+}
+
+.logo:hover {
+  border-bottom: none;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.main-nav a {
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+  border-bottom: none;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 4px 8px;
+}
+
+.main-nav a.btn {
+  padding: 12px 24px;
+}
+
+/* 8. Components: Footer */
+.site-footer {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: var(--space-lg) 0 var(--space-md);
+}
+
+.site-footer .logo {
+  color: var(--color-white);
+}
+
+.site-footer .logo::after {
+  background-color: var(--color-white);
+}
+
+.site-footer h3 {
+  border-color: var(--color-white);
+}
+
+.site-footer a {
+  color: #aaaaaa;
+}
+
+.site-footer a:hover {
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: var(--space-md);
+  border-top: 1px solid #333333;
+  font-size: 0.9rem;
+  color: #888888;
+  font-family: var(--font-body);
+}
+
+/* Dark Header Variant (for when header sits on dark background) */
+.site-header--dark {
+  background-color: var(--color-primary);
+  border-bottom-color: var(--color-white);
+}
+
+.site-header--dark .logo {
+  color: var(--color-white);
+}
+
+.site-header--dark .logo::after {
+  background-color: var(--color-white);
+}
+
+.site-header--dark .main-nav a {
+  color: var(--color-white);
+}
+
+.site-header--dark .main-nav a:hover,
+.site-header--dark .main-nav a.active {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+}
+
+.site-header--dark .mobile-menu-toggle svg {
+  stroke: var(--color-white);
+}
+
+/* 9. Responsive adjustments */
+@media (max-width: 768px) {
+  :root {
+    --space-xl: 3rem;
+    /* Reduce large gaps on mobile */
+    --space-xxl: 4rem;
+    /* Reduce vertical padding */
+    --space-md: 1.5rem;
+  }
+
+  body {
+    font-size: 16px;
+    /* Slightly smaller base font for mobile */
+  }
+
+  /* Typography adjustments for extremely small screens */
+  h1 {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    word-wrap: break-word;
+    /* Prevent long words from breaking layout */
+  }
+
+  h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  /* Layout adjustments */
+  .section {
+    padding: var(--space-xl) 0;
+    /* Tighter sections */
+  }
+
+  .container {
+    padding: 0 1rem;
+    /* Smaller horizontal container padding */
+  }
+
+  /* Collapse structural grids strictly into a single column */
+  .brutal-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .col-span-12,
+  .col-span-8,
+  .col-span-7,
+  .col-span-6,
+  .col-span-5,
+  .col-span-4,
+  .col-span-3 {
+    grid-column: span 1;
+    /* Everything takes full width */
+  }
+
+  /* Specific overrides for cleaner mobile reading */
+  .hero-ctas {
+    flex-direction: column;
+    /* Stack buttons on mobile */
+  }
+
+  .hero-ctas a {
+    width: 100%;
+    /* Full width buttons */
+  }
+
+  .card-title {
+    font-size: 1.8rem;
+  }
+
+  .main-nav {
+    display: none;
+    /* Handled via JS */
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}
